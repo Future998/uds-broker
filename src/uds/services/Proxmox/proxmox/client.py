@@ -464,7 +464,7 @@ class ProxmoxClient:
         version = self.get_version()
         # Version 9 does not have the security groups
         if version[0] >= '9':
-            return []
+            return [g['group'] for g in self.do_get('cluster/ha/rules')['data']]
         return [g['group'] for g in self.do_get('cluster/ha/groups')['data']]
 
     def enable_vm_ha(self, vmid: int, started: bool = False, group: typing.Optional[str] = None) -> None:
